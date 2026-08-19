@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundation Models for Predictive Maintenance — Bernardo Lozano</title>
+<meta name="description" content="Case study: do time-series foundation models beat a carefully tuned LSTM at remaining-useful-life prediction? A controlled benchmark across public run-to-failure datasets.">
+<meta property="og:title" content="Foundation Models for Predictive Maintenance — Bernardo Lozano">
+<meta property="og:description" content="A controlled benchmark of time-series foundation models against a tuned LSTM for remaining-useful-life prediction.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blozanod.me/projects/tsfm-pdm-benchmark/">
+<link rel="canonical" href="https://blozanod.me/projects/tsfm-pdm-benchmark/">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/case-study.css">
+<script src="../../assets/js/email.js" defer></script>
+</head>
+<body>
+
+<div class="page">
+<div class="shell">
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-square brand-square--red"></span>
+    <span class="brand-square brand-square--teal"></span>
+    <span class="brand-square brand-square--gold"></span>
+    <a href="../../" class="brand-link">blozanod.me</a>
+  </div>
+  <nav class="site-nav" aria-label="Site links">
+    <a href="https://github.com/blozanod" target="_blank" rel="noopener" class="nav-btn nav-btn--github">GitHub</a>
+    <a href="https://www.linkedin.com/in/blozanod/" target="_blank" rel="noopener" class="nav-btn nav-btn--linkedin">LinkedIn</a>
+    <a href="../../resume.pdf" class="nav-btn nav-btn--resume">Resume PDF</a>
+    <a data-email class="nav-btn nav-btn--email">Email</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="case-topbar">
+  <a href="../../" class="case-back"><span class="case-back-square"></span>Back to all work</a>
+  <span class="case-count">Project 01 of 03</span>
+</div>
+
+<section class="case-hero">
+  <div class="case-hero-main">
+    <span class="case-kicker">Research · 2026</span>
+    <h1 class="case-title">Foundation Models for Predictive Maintenance</h1>
+    <div class="case-repo">github.com/blozanod/TSFM-pdm-benchmark</div>
+    <div class="case-stat-banner">
+      <span class="case-stat-number">18%</span>
+      <span class="case-stat-text">lower RMSE than a tuned LSTM on remaining-useful-life prediction — zero-shot, with no per-dataset training</span>
+    </div>
+  </div>
+
+  <aside class="spec-sheet">
+    <div class="spec-head">Spec sheet</div>
+    <div class="spec-rows">
+      <div class="spec-row"><span class="spec-key">Role</span><span class="spec-val">Solo — protocol + training</span></div>
+      <div class="spec-row"><span class="spec-key">Dates</span><span class="spec-val">Jan – Jun 2026</span></div>
+      <div class="spec-row"><span class="spec-key">Stack</span><span class="spec-val">PyTorch · pandas<br>Optuna · W&amp;B</span></div>
+      <div class="spec-row"><span class="spec-key">Data</span><span class="spec-val">3 public run-to-failure sets</span></div>
+      <div class="spec-actions">
+        <a href="https://github.com/blozanod/TSFM-pdm-benchmark" target="_blank" rel="noopener" class="spec-btn spec-btn--solid">Repo ↗</a>
+        <a href="report.pdf" class="spec-btn spec-btn--outline">Report ↗</a>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<section class="case-abstract">
+  <div class="case-abstract-label">Abstract</div>
+  <p class="case-abstract-text">Predictive-maintenance teams are being told to replace their bespoke LSTMs with pretrained time-series foundation models, usually on evidence that does not hold the evaluation fixed. I rebuilt the comparison end to end: identical windowing, identical normalisation, no target leakage, and an LSTM baseline tuned with the same compute budget the foundation models got for prompting. Zero-shot, the foundation model lands 18% lower RMSE on remaining-useful-life prediction; fine-tuned, the gap widens on the noisiest dataset and closes on the cleanest. The cost is real — two orders of magnitude more parameters and 25× the inference time — which is the trade the write-up is actually about.</p>
+</section>
+
+<figure class="fig-frame fig-frame--hero">
+  <div class="fig-placeholder fig-placeholder--hero">Fig 1 — drop the RUL prediction plot</div>
+</figure>
+<div class="fig-caption">
+  <span class="fig-tag">Fig 1</span>
+  <span class="fig-text">Predicted vs true remaining useful life, one held-out engine</span>
+</div>
+
+<section class="case-section case-section--strong case-section--first">
+  <div class="case-section-label"><span class="case-section-num">01</span><br>Protocol</div>
+  <div class="case-section-body">
+    <p class="case-prose">Most published gaps come from evaluation drift, not modelling. I fixed the window length, the health-index normalisation and the train/test split before running anything, then gave the LSTM the same search budget as the prompt tuning — 40 Optuna trials each. Every number below comes from the same loader.</p>
+    <figure class="fig-frame fig-frame--inline">
+      <div class="fig-placeholder fig-placeholder--inline">Fig 2 — drop the evaluation pipeline diagram</div>
+    </figure>
+    <div class="fig-caption fig-caption--tight">
+      <span class="fig-tag">Fig 2</span>
+      <span class="fig-text">Evaluation pipeline — one loader, both model families</span>
+    </div>
+  </div>
+</section>
+
+<section class="case-section case-section--light">
+  <div class="case-section-label"><span class="case-section-num">02</span><br>Where it wins</div>
+  <div class="case-section-body case-split">
+    <p class="case-prose">The advantage is not uniform: it concentrates at long horizons, where the LSTM has to extrapolate a degradation trend it only saw once. Inside 30 cycles of failure the two are indistinguishable — which matters, because that is the window a maintenance team actually schedules on.</p>
+    <div class="chart-panel">
+      <svg viewBox="0 0 320 130" role="img" aria-label="Line chart of RMSE versus prediction horizon: the TSFM error grows more slowly than the LSTM error at longer horizons">
+        <line x1="34" y1="6" x2="34" y2="104" stroke="rgba(0,0,0,.3)" stroke-width="1.5"></line>
+        <line x1="34" y1="104" x2="312" y2="104" stroke="rgba(0,0,0,.3)" stroke-width="1.5"></line>
+        <polyline points="34,92 104,74 174,50 244,30 312,16" fill="none" stroke="#17606b" stroke-width="2" stroke-dasharray="5 4"></polyline>
+        <polyline points="34,94 104,82 174,68 244,56 312,46" fill="none" stroke="#b8391c" stroke-width="2.5"></polyline>
+        <circle cx="312" cy="46" r="4" fill="#b8391c"></circle>
+        <text x="196" y="42" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#b8391c">TSFM holds up</text>
+        <text x="28" y="120" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#7d7b76">10</text>
+        <text x="98" y="120" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#7d7b76">30</text>
+        <text x="168" y="120" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#7d7b76">50</text>
+        <text x="238" y="120" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#7d7b76">80</text>
+        <text x="300" y="120" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#7d7b76">120</text>
+        <text x="4" y="12" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#7d7b76">high</text>
+        <text x="4" y="102" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#7d7b76">low</text>
+      </svg>
+      <div class="chart-legend">
+        <span class="chart-legend-item"><span class="legend-swatch-line"></span>LSTM</span>
+        <span class="chart-legend-item"><span class="legend-swatch-line legend-swatch-line--thick"></span>TSFM</span>
+        <span class="chart-legend-note">Fig 3 — RMSE vs horizon, cycles</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-section case-section--strong">
+  <div class="case-section-label"><span class="case-section-num">03</span><br>Results</div>
+  <div class="case-section-body case-results">
+    <div class="bar-chart-wrap">
+      <div class="bar-chart" role="img" aria-label="Bar chart comparing tuned LSTM and TSFM RMSE on three datasets; the TSFM bars are lower on all three">
+        <div class="bar-group"><div class="bar bar--baseline" style="height:124px"></div><div class="bar bar--tsfm" style="height:102px"></div></div>
+        <div class="bar-group"><div class="bar bar--baseline" style="height:124px"></div><div class="bar bar--tsfm" style="height:94px"></div></div>
+        <div class="bar-group"><div class="bar bar--baseline" style="height:124px"></div><div class="bar bar--tsfm" style="height:112px"></div></div>
+      </div>
+      <div class="bar-labels">
+        <div class="bar-label">Set A</div>
+        <div class="bar-label">Set B</div>
+        <div class="bar-label">Set C</div>
+      </div>
+      <div class="bar-legend">
+        <span class="bar-legend-item"><span class="legend-swatch-box legend-swatch-box--baseline"></span>Tuned LSTM</span>
+        <span class="bar-legend-item"><span class="legend-swatch-box legend-swatch-box--tsfm"></span>TSFM</span>
+        <span class="chart-legend-note">RMSE · lower is better</span>
+      </div>
+    </div>
+    <div class="metrics-table-wrap">
+      <div class="metrics-table">
+        <div class="metrics-th">Metric</div><div class="metrics-th metrics-th--num">LSTM</div><div class="metrics-th metrics-th--num metrics-th--accent">TSFM</div>
+        <div class="metrics-name">RMSE, cycles</div><div class="metrics-val">21.4</div><div class="metrics-val metrics-val--win">17.5</div>
+        <div class="metrics-name">MAE, cycles</div><div class="metrics-val">15.9</div><div class="metrics-val metrics-val--mid">12.8</div>
+        <div class="metrics-name">Parameters</div><div class="metrics-val">1.2 M</div><div class="metrics-val metrics-val--mid">205 M</div>
+        <div class="metrics-name">Inference, window</div><div class="metrics-val">3 ms</div><div class="metrics-val metrics-val--mid">74 ms</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-lessons">
+  <div class="case-lessons-label">What I'd do differently</div>
+  <p class="case-lessons-text">I picked the datasets before deciding what question I was asking, so two of the three are too clean to separate the models — I'd choose noisier data with real maintenance logs next time. I'd also log inference cost from day one instead of measuring it at the end; the 25× latency gap is the most decision-relevant number in the whole benchmark and it nearly got left out.</p>
+</section>
+
+<nav class="case-footnav" aria-label="Project navigation">
+  <a href="../../" class="case-footnav-back">← Back to all work</a>
+  <a href="https://github.com/blozanod/burstSR-mamba-sthat" target="_blank" rel="noopener" class="case-footnav-next"><span class="case-footnav-next-square"></span>Next: Burst SR + ISP ↗</a>
+</nav>
+
+</main>
+
+<footer class="site-footer">
+  <span class="site-footer-name">Bernardo Lozano · 2026</span>
+  <div class="site-footer-links">
+    <a href="https://github.com/blozanod" target="_blank" rel="noopener" class="footer-link--github">GitHub</a>
+    <a href="https://www.linkedin.com/in/blozanod/" target="_blank" rel="noopener" class="footer-link--linkedin">LinkedIn</a>
+    <a data-email="text" class="footer-link--email">Email</a>
+  </div>
+</footer>
+
+</div>
+</div>
+
+</body>
+</html>
