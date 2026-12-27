@@ -1,0 +1,6 @@
+{%- assign tile = include.project -%}
+<a class="tile" href="#{{ tile.slug }}">
+  {% if tile.animation %}{% include art/{{ tile.animation }}.html %}{% else %}<img src="assets/img/{{ tile.picture }}" alt="{{ tile.picture_text | escape }}" width="440" height="440" loading="lazy">{% endif %}
+  <span class="tile-title">{{ tile.title }}</span>
+  <span class="tile-tools">{{ tile.tools }}</span>
+</a>

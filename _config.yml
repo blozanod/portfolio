@@ -1,0 +1,13 @@
+title: Bernardo Lozano
+description: Electrical engineering at Notre Dame. Better pictures out of camera sensors, and guessing what happens next.
+url: https://blozanod.me
+
+# The colors and the moving strip at the top follow the calendar.
+# To hold one season, change auto to winter, spring, summer or autumn.
+season: auto
+
+collections:
+  sections:
+  projects:
+
+exclude: [README.md]

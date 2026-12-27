@@ -1,59 +1,95 @@
 # blozanod.me
 
-Personal portfolio — a static site with no build step. Plain HTML, CSS, and a
-single small JavaScript file.
+A one-page portfolio. Every project is one short text file, and GitHub builds
+the page from them, so most updates are a small edit on github.com.
 
-## Structure
+## Where things are
 
-```
-index.html                          Landing page (hero, featured work, more
-                                    projects, experience & education)
-projects/
-  tsfm-pdm-benchmark/index.html     Case study: Foundation Models for
-                                    Predictive Maintenance
-assets/
-  css/
-    base.css                        Design tokens (colors, fonts) + global styles
-    layout.css                      Page shell, header, footer, section headers
-    home.css                        Landing-page sections
-    case-study.css                  Case-study pages
-  js/
-    email.js                        Contact-address obfuscation (see below)
-  img/
-    favicon.svg
-CNAME                               Custom domain for GitHub Pages
-```
+| To change | Edit |
+| --- | --- |
+| The introduction | `index.md` |
+| The "What I use" list | `_data/tools.yml` |
+| A project | its file in `_projects/` |
+| The words above a group of projects | its file in `_sections/` |
+| The "Year by year" list | `_data/years.yml` |
+| The résumé or the CV | replace `resume.pdf` or `cv.pdf`, keeping the name |
+| Pictures | `assets/img/` |
 
-## Local preview
+## Add a project
 
-Links use directory paths (`projects/tsfm-pdm-benchmark/`), so preview through a
-local server rather than opening files directly:
+1. Put a square picture in `assets/img/`, about 440 by 440 pixels.
+2. Copy a file in `_projects/`, such as `tracker.md`, and give it a new name.
+   The name becomes its address: `tracker.md` opens at `blozanod.me/#tracker`.
+3. Change the lines at the top and the text below them.
 
 ```
-python3 -m http.server 8000
-# then open http://localhost:8000
+---
+title: LoRa GPS tracker
+section: hardware                # which group it goes in: a file name in _sections/
+order: 3                         # its place in the group
+tools: KiCad, FreeRTOS, LoRa     # the grey line under the picture
+picture: tracker.webp
+picture_text: Circuit board layout with red traces on dark blue
+when: Fall 2025, embedded systems
+result: Custom board running FreeRTOS firmware
+made_with: KiCad, FreeRTOS, Raspberry Pi Pico 2
+---
+The first paragraph is the one-sentence summary.
+
+- Then a few short points.
 ```
 
-## Contact email
+If a value has a colon followed by a space in it, put it in "quotes".
 
-The address never appears in the HTML or JS source. `assets/js/email.js`
-assembles it at runtime and attaches a `mailto:` link to every element with a
-`data-email` attribute (`data-email="text"` also swaps the element's text for
-the address). To change the address, edit the `user`/`host` parts in that file.
+These lines are optional:
 
-## Placeholders still to fill in
+- `popup_picture` and `popup_picture_text`: a different, larger picture for the popup
+- `wide: true`: a wide popup, for posters and diagrams
+- `code`: a link for the "Code on GitHub" button
+- `credit`: a small line for a photo's credit
+- `beside`: words to show next to the picture on the page
+- `animation`: one of the drawings in `_includes/art/`, in place of a picture
 
-- `resume.pdf` at the repo root (the "Resume PDF" button points to it).
-- `projects/tsfm-pdm-benchmark/report.pdf` (the "Report" button in the spec sheet).
-- Case-study figures 1 and 2 (dashed placeholder boxes) and the placeholder
-  metrics/copy throughout the case study.
-- Landing-page stats on the three featured cards (18%, +2.3 dB, −41%) are
-  placeholder numbers from the design.
+A project with no `section` gets a popup but no picture on the page. Link to it
+from `_data/years.yml`, the way `job-board.md` is.
 
-## Deploying (GitHub Pages)
+To swap the Rubik's cube drawing for the real chip picture, open
+`_projects/rubiks-chip.md`, replace the `animation` line with `picture` and
+`picture_text`, and delete the last bullet.
 
-Settings → Pages → deploy from the default branch, root folder. The `CNAME`
-file points GitHub Pages at `blozanod.me`; DNS for the domain needs an
-ALIAS/A record to GitHub Pages and the site enabled with HTTPS. If hosting
-somewhere else (Netlify, Cloudflare Pages, …), the `CNAME` file is unused and
-can be deleted.
+## Seasons
+
+The colors and the strip at the top follow the calendar. To see another season,
+add `?season=spring` to the address. To hold one, set `season` in `_config.yml`.
+
+## Preview on your computer
+
+You need Ruby. The first command is only needed once.
+
+```
+gem install github-pages
+jekyll serve
+```
+
+Then open http://localhost:4000.
+
+## Email address
+
+The address is not written out in the page, so simple spam scrapers miss it.
+`assets/js/email.js` puts it together in the browser. Edit it there.
+
+## Putting it online
+
+GitHub Pages builds the default branch (Settings, Pages, "Deploy from a
+branch"). `CNAME` holds the domain name. Everything in this repository is
+public, including files the page does not link to.
+
+## Credits
+
+- Typeface: Atkinson Hyperlegible by the Braille Institute, under the SIL Open
+  Font License (`assets/fonts/OFL.txt`).
+- `burst-frames.webp` and `burst-out.webp` are made from
+  [Main Building at the University of Notre Dame](https://commons.wikimedia.org/wiki/File:Main_Building_at_the_University_of_Notre_Dame.jpg)
+  by Matthew Rice, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  It was cropped, turned into simulated noisy frames, and rebuilt by the network.
+  Both files carry the same license, so keep the credit line in `_projects/burst.md`.

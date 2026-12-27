@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta property="og:title" content="{{ site.title }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}/">
+<link rel="canonical" href="{{ site.url }}/">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Pick the season first, so the page never flashes the wrong color.
+  // Add ?season=spring to the address to preview another one.
+  (function (root) {
+    var names = ['winter', 'spring', 'summer', 'autumn'];
+    var asked = new URLSearchParams(location.search).get('season') || '{{ site.season }}';
+    var today = names[Math.floor((new Date().getMonth() + 1) % 12 / 3)];
+    root.dataset.season = names.indexOf(asked) < 0 ? today : asked;
+    root.classList.add('js');
+  })(document.documentElement);
+</script>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<script src="assets/js/banner.js" defer></script>
+<script src="assets/js/popups.js" defer></script>
+<script src="assets/js/email.js" defer></script>
+</head>
+<body>
+
+<canvas id="banner" role="img" aria-label="A pixel landscape for the season. The left side shows it as raw sensor data, the right side in full color"></canvas>
+
+<main>
+
+<div class="intro">
+  <div class="intro-words">
+    <h1>{{ page.heading }}</h1>
+    <div class="intro-text">
+{{ content }}
+    </div>
+    <div class="intro-tools">
+      <h2>What I use</h2>
+      <dl class="facts facts-tools">
+        {%- for row in site.data.tools %}
+        <dt>{{ row.name }}</dt><dd>{{ row.list }}</dd>
+        {%- endfor %}
+      </dl>
+    </div>
+  </div>
+  <div class="intro-pictures">
+    <img class="portrait" src="assets/img/{{ page.photo }}" alt="{{ site.title }}" width="448" height="560">
+    <div class="sprites">
+      <div class="sprite sprite-campfire" role="img" aria-label="Pixel art of Bernardo playing guitar by a campfire, with notes floating up"></div>
+      <div class="sprite sprite-chess" role="img" aria-label="Pixel art of Bernardo hunched over a chessboard at a stone table, reaching for a piece and thinking"></div>
+    </div>
+  </div>
+</div>
+
+{% assign sections = site.sections | sort: "order" %}
+{%- for section in sections %}
+<section aria-labelledby="{{ section.slug }}">
+  <h2 id="{{ section.slug }}">{{ section.title }}</h2>
+  <div class="prose">{{ section.content | markdownify }}</div>
+  <div class="tiles{% if section.small_pictures %} tiles-small{% endif %}">
+  {%- assign projects = site.projects | where: "section", section.slug | sort: "order" %}
+  {%- for project in projects %}
+    {%- if project.beside %}
+    <div class="tile-row">
+      {% include tile.html project=project %}
+      <p>{{ project.beside }}</p>
+    </div>
+    {%- else %}
+      {% include tile.html project=project %}
+    {%- endif %}
+  {%- endfor %}
+  </div>
+</section>
+{%- endfor %}
+
+<section aria-labelledby="years">
+  <h2 id="years">Year by year</h2>
+  <dl class="facts facts-years">
+    {%- for row in site.data.years %}
+    <dt>{{ row.year }}</dt><dd>{{ row.text | markdownify }}</dd>
+    {%- endfor %}
+  </dl>
+</section>
+
+</main>
+
+{% for project in site.projects %}
+{% include popup.html project=project %}
+{% endfor %}
+
+</body>
+</html>

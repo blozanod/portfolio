@@ -1,0 +1,13 @@
+# The "What I use" list. One line each.
+- name: Models
+  list: Transformers, Mamba, CNNs, JEPA world models
+- name: Foundation models
+  list: V-JEPA 2.1, Chronos-2, MOMENT, TimesFM, Moirai-2
+- name: Libraries
+  list: PyTorch, OpenCV, scikit-learn, LightGBM, sktime
+- name: Languages
+  list: Python, C++, C, C#, Java, SQL, MATLAB
+- name: Hardware
+  list: KiCad, Cadence Virtuoso, FreeRTOS, SolidWorks
+- name: Computing
+  list: Linux, Git, GPU clusters (Purdue Anvil, Notre Dame CRC)

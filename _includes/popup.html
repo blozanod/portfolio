@@ -1,0 +1,17 @@
+{%- assign p = include.project -%}
+<dialog class="popup{% if p.wide %} popup-wide{% endif %}" id="{{ p.slug }}" aria-labelledby="{{ p.slug }}-title">
+  <form class="popup-bar" method="dialog"><button aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4 16 16M16 4 4 16"></path></svg></button></form>
+  {% if p.popup_picture %}<a class="popup-picture" href="assets/img/{{ p.popup_picture }}"><img src="assets/img/{{ p.popup_picture }}" alt="{{ p.popup_picture_text | escape }}" loading="lazy"></a>
+  {% elsif p.animation %}<div class="popup-art popup-art-{{ p.animation }}">{% include art/{{ p.animation }}.html %}</div>
+  {% endif %}
+  <div class="popup-text">
+    <h2 id="{{ p.slug }}-title">{{ p.title }}</h2>
+    <p class="popup-when">{{ p.when }}</p>
+    {% assign story = p.content | strip %}{% if story != "" %}<div class="popup-story">{{ story | markdownify }}</div>{% endif %}
+    {% if p.result %}<p class="popup-result">{{ p.result }}</p>{% endif %}
+    {% if p.made_with %}<p class="popup-made">Made with {{ p.made_with }}</p>{% endif %}
+    {% if p.credit %}<div class="popup-credit">{{ p.credit | markdownify }}</div>{% endif %}
+    {% if p.wide %}<p class="popup-full"><a href="assets/img/{{ p.popup_picture }}">Open the picture full size</a></p>{% endif %}
+    {% if p.code %}<p><a class="button" href="{{ p.code }}">Code on GitHub</a></p>{% endif %}
+  </div>
+</dialog>
