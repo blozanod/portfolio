@@ -10,4 +10,4 @@ collections:
   sections:
   projects:
 
-exclude: [README.md, Gemfile, Gemfile.lock, vendor]
+exclude: [README.md, Gemfile, Gemfile.lock, wrangler.jsonc, vendor, node_modules]

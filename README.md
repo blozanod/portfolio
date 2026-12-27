@@ -80,17 +80,19 @@ The address is not written out in the page, so simple spam scrapers miss it.
 
 ## Putting it online
 
-blozanod.me is on Cloudflare. The Cloudflare Pages project has to be connected to
+blozanod.me is on Cloudflare. A Cloudflare Workers project has to be connected to
 this repository, with these build settings:
 
 | Setting | Value |
 | --- | --- |
+| Project name | `portfolio` |
 | Production branch | `main` |
-| Build command | `bundle exec jekyll build` |
-| Build output directory | `_site` |
+| Build command | `bundle install && bundle exec jekyll build` |
+| Deploy command | `npx wrangler deploy` |
 
-Every change to `main` then goes live by itself in a minute or two. If a change
-does not show up, open the project's Deployments page in Cloudflare to see why.
+`wrangler.jsonc` tells Cloudflare which folder to serve. Every change to `main`
+then goes live by itself in a minute or two. If a change does not show up, look
+at the project's latest build in Cloudflare to see why.
 
 Everything in this repository is public, including files the page does not link
 to. `CNAME` is only used if the site ever moves to GitHub Pages.

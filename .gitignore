@@ -1,4 +1,6 @@
 _site/
 .jekyll-cache/
+.wrangler/
+node_modules/
 vendor/
 .bundle/
