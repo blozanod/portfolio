@@ -3,4 +3,4 @@ title: Hardware
 order: 3
 small_pictures: true
 ---
-Not everything I make is software. Some of it starts as a blank wafer or an empty board.
+As an electrical engineer, I work on hardware too. This ranges from high-level PCB design and placement to low-level chip design and fabrication.

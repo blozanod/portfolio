@@ -1,5 +1,5 @@
 ---
-title: Predictive maintenance
+title: Predictive Maintenance
 order: 2
 ---
-Machines usually complain before they break. At Fanasa, in the summer of 2026, I worked on the models that listen. My senior design project is the other half: the sensor itself.
+I've recently worked on two projects for predictive maintenance, which aims to use sensors to predict if and when a machine is failing. During my 2026 internship I covered the software: data cleaning, database setup, and ML for remaining useful life prediction. Now, as part of senior design, I'm working on the hardware: a system that integrates the sensor, communication, storage, and anomaly detection.

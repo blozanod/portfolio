@@ -9,6 +9,10 @@
 <meta property="og:description" content="{{ site.description }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ site.url }}/">
+<meta property="og:image" content="{{ site.url }}/assets/img/{{ page.photo }}">
+<meta property="og:image:width" content="448">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="{{ site.url }}/">
 <link rel="icon" href="favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64">
 <link rel="apple-touch-icon" href="assets/img/icon-phone.png">
@@ -43,7 +47,7 @@
 {{ content }}
     </div>
     <div class="intro-tools">
-      <h2>What I use</h2>
+      <h2>Tools</h2>
       <dl class="facts facts-tools">
         {%- for row in site.data.tools %}
         <dt>{{ row.name }}</dt><dd>{{ row.list }}</dd>

@@ -2,19 +2,18 @@
 # [words](#burst) makes a link that opens the popup of _projects/burst.md.
 - year: 2026
   text: >
-    Summer at [Fanasa](#fanasa). Started the [driving model](#driving-model),
-    [burst super-resolution](#burst) and [senior design](#pulsemachina). Designed the
-    [Rubik's cube chip](#rubiks-chip). Wrote two NSF ACCESS proposals that won
-    supercomputer time for the driving and burst models.
+    Summer at [FANASA](#fanasa). Started the [JEPA driving model](#driving-model),
+    [AtomicBSR](#burst), and [senior design](#pulsemachina). Designed the
+    [Rubik's Cube solver chip](#rubiks-chip) and completed [IC fabrication](#wafer)
+    in the cleanroom. Wrote two NSF ACCESS proposals that won supercomputer time
+    for the driving and burst models.
 - year: 2025
   text: >
-    Joined the Stevenson Lab in July and worked on [demosaicing](#demosaicing).
-    Built the [tracker](#tracker). Led 12 people in Data Club making a
-    [job board](#job-board).
+    Summer abroad in London. Joined the Stevenson Lab in July and worked on
+    [demosaicing](#demosaicing). Built the [LoRa GPS tracker](#tracker). Led 12
+    people in Data Club building a [resume-matched job board](#job-board).
 - year: 2024
   text: >
     Summer at Cemex as an emerging technologies analyst intern. Started on the
-    [Helmholtz cage](#helmholtz-cage) with IrishSat.
-- year: Classes
-  text: >
-    [Chip fabrication](#wafer) and a 3D [map of US energy use](#energy-map).
+    [Helmholtz cage](#helmholtz-cage) with IrishSat, and built a 3D
+    [US energy consumption map](#energy-map).

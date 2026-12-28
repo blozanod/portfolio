@@ -1,16 +1,16 @@
 ---
-title: A JEPA world model for driving
+title: JEPA Driving World Model
 section: computer-vision
 order: 3
-tools: PyTorch, V-JEPA 2.1, transformers
+tools: PyTorch, V-JEPA 2.1, DriveStudio
 animation: jepa
-beside: The newest one looks ahead instead. A world model watches a few moments of driving, is told what the driver does next, and predicts the four seconds that follow. I gave mine one token whose only job is the distance to the car in front, so you can read its guess and check it.
-when: 2026, graduate computer vision with Adam Czajka. Paper in preparation
-result: The lead token makes it react 2.4 times as strongly at four seconds, though still less than physics says it should
-made_with: PyTorch, V-JEPA 2.1, transformers, OpenScene driving data
+beside: I'm currently working on predicting future states using a world model. I test counterfactuals to see how the model reacts to non-expert driving, and measure it using interpretable learned tokens that predict the distance and relative velocity between the ego and lead cars.
+when: 2026, Graduate Computer Vision with Adam Czajka. Manuscript in preparation
+result: The lead token and registers make the model react 2.4 times as strongly under counterfactuals. Synthetic clips aim to push it further to close the gap to the real physical response
+made_with: PyTorch, V-JEPA 2.1, OpenScene, DriveStudio
 ---
-Shown a few moments of driving and told what the driver does next, it predicts the following four seconds.
+JEPA models, though very promising for robotics, are uninterpretable because they operate in latent space. I added a lead distance predictor to directly interpret whether the model is learning a physics-adjacent quantity (if it can predict the distance between ego and lead correctly, it should be learning some Newtonian kinematics). However, its response failed on counterfactual, non-expert driving.
 
-- It predicts in its own internal picture of the scene, not in video frames.
-- One token, the lead token, has a single job: say how far away the car ahead will be.
-- The test: replay the same scene, but brake. Does the gap to the car ahead open the way physics says?
+- Trained an autoregressive transformer for rollout and distance predictions
+- Added lead and register tokens to increase rollout prediction quality
+- Using DriveStudio to generate synthetic counterfactual clips

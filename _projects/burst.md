@@ -1,17 +1,17 @@
 ---
-title: Burst super-resolution
+title: AtomicBSR (Burst Super-Resolution)
 section: computer-vision
-order: 2
-tools: PyTorch, Mamba, DCNv4
+order: 1
+tools: PyTorch, DCNv4, Lucas-Kanade
 animation: burst
-when: 2026, Stevenson Lab. Paper in preparation with Robert Stevenson
-result: 43.66 dB on SyntheticBurst, on par with BSRT-L at about a quarter of the computation
-made_with: PyTorch, Mamba, DCNv4, Purdue's Anvil supercomputer
+when: 2026, Stevenson Lab. Manuscript in preparation with Robert Stevenson
+result: 43.66 dB PSNR on SyntheticBurst with 199.6 GFLOPs (6.54M parameters). On par with BSRT-L (43.62 dB PSNR, 774 GFLOPs, SOTA open-weight) at a quarter of the compute
+made_with: PyTorch, Notre Dame CRC, Purdue Anvil (AI, GPU)
 credit: "Photo: [Main Building](https://commons.wikimedia.org/wiki/File:Main_Building_at_the_University_of_Notre_Dame.jpg) by Matthew Rice, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Cropped, made noisy and rebuilt here. These versions carry the same license."
 ---
-Takes 14 small, noisy raw frames and merges them into one photo at eight times the size.
+Developed AtomicBSR, a fully custom burst super-resolution model. It takes 14 small, noisy raw frames, and fuses and upscales them into a photo four times the resolution.
 
-- Lines the frames up first, because a hand never holds a camera still.
-- Then combines what each frame saw that the others missed.
-- Every path in the network has one job, so the training logs show which ones earn their keep.
-- The Golden Dome above is my network's real output, from 14 simulated noisy frames.
+- Splits compute between the keyframe and burst for FLOP efficiency
+- Uses a classical prior (Lucas-Kanade) and a learned corrector (pyramidal DCNv4) to align the burst
+- Uses operator-matched paths to fuse images together (consensus, innovation, back-projection)
+- Trained on SyntheticBurst (NTIRE21). The Golden Dome above is the network's real output from degraded frames

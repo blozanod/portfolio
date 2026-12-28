@@ -4,10 +4,10 @@ heading: Hi, I'm Bernardo Lozano.
 photo: bernardo.webp
 ---
 
-I study electrical engineering at Notre Dame and graduate in 2027. Most of my time goes to two problems: getting better pictures out of camera sensors, and guessing what happens next.
+I'm an electrical engineering major at Notre Dame, graduating in 2027. I've worked on machine learning, specifically computer vision and world models/robotics, and on hardware, from PCBs to chip design and fabrication.
 
-I grew up in Monterrey, Mexico. I've been into this since computer class in elementary school, where we got to build and program Lego Mindstorms robots.
+I'm from Monterrey, Mexico, and have been interested in engineering and robotics since elementary school, where building and programming Lego Mindstorms amazed me.
 
-When I'm not working I play guitar, best next to a campfire, and chess, best at a stone table in a park with nobody in a hurry. I also photograph nature and space.
+Apart from work, I love playing guitar - especially the blues - and have been getting into chess again. I, of course, root for Notre Dame Football (Go Irish! ☘️)
 
-I'm open to full-time roles. Here are my [résumé](resume.pdf) and my [CV](cv.pdf), plus [GitHub](https://github.com/blozanod) and [LinkedIn](https://www.linkedin.com/in/blozanod/). Or just write to me at <a data-email="text">contact at blozanod dot me</a>.
+I'm open to full-time roles for 2027. Here you can find my [résumé](resume.pdf) and my [CV](cv.pdf), plus [GitHub](https://github.com/blozanod) and [LinkedIn](https://www.linkedin.com/in/blozanod/). Or just write to me at <a data-email="text">contact at blozanod dot me</a>.

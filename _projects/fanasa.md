@@ -1,16 +1,16 @@
 ---
-title: Predictive maintenance at Fanasa
+title: Predictive Maintenance at FANASA
 section: predictive-maintenance
 order: 1
-tools: PyTorch, Chronos-2, LightGBM, sktime
+tools: PyTorch, Chronos-2, MS Power Apps
 animation: fanasa
 when: Summer 2026, internship in Monterrey
-result: How much they help grows with the size of the fleet and the quality of the labels
-made_with: PyTorch, Chronos-2, MOMENT, TimesFM, Moirai-2, TTM, LightGBM, sktime
+result: 3-tier sensor roadmap using 30 telemetry signals; component data classification increased from 60% to 100% with the Power Apps system; +54% RUL prediction gain from TSFMs over baselines
+made_with: PyTorch, MS Power Apps, Chronos-2, MOMENT, TimesFM, Moirai-2, TTM, LightGBM
 code: https://github.com/blozanod/TSFM-pdm-benchmark
 ---
-When will this machine fail? The number to watch is RUL, remaining useful life. I tested whether big pretrained models predict it better than small ones built for the job.
+During this internship, I developed a data-forward system to predict machine remaining useful life. I tested pretrained foundation models against smaller ones for this prediction.
 
-- Five foundation models against gradient boosting, MiniRocket and an LSTM, on 15 public datasets.
-- Used a language model to turn old maintenance notes into training data, and built a Power Apps system so new ones arrive ready to use.
-- Wrote the 12-month plan for which sensors to install first.
+- Five foundation models for RUL prediction benchmarked against MiniRocket, gradient boosting, and an LSTM across 15 public datasets
+- Designed a maintenance logging system with MS Power Apps to optimize data for ML training
+- Wrote a 12-month plan from sensor selection to RUL prediction

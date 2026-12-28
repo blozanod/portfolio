@@ -1,5 +1,5 @@
 ---
-title: Computer vision
+title: Computer Vision
 order: 1
 ---
-A camera sensor records only one color at each pixel, and software fills in the rest. The strip at the top of this page shows the before and the after. In the Stevenson Lab I work on that step, and on turning a burst of rough frames into one sharp photo.
+I primarily work on Image Restoration, a subdomain within computer vision. The goal of image restoration is to find as much real detail within a degraded image, or burst of images, and output a high-quality result. (Hover your mouse over this page's banner for a Bayer-to-RGB demo.)

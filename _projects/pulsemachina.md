@@ -1,18 +1,18 @@
 ---
-title: PulseMachina vibration sensor
+title: PulseMachina Anomaly Detector
 section: predictive-maintenance
 order: 2
-tools: STM32, ADXL1002, Bluetooth LE
+tools: STM32, ADXL1002, KiCad, C++
 animation: senior
 popup_picture: pulsemachina-diagram.webp
 popup_picture_text: "Block diagram: a sensor node on the motor, a host station with alarms and trends, and the machine learning work behind them"
 wide: true
-when: 2026 to 2027, senior design
-result: "In progress: the system is mapped out, the board comes next"
-made_with: STM32L4R9, ADXL1002, Bluetooth LE
+when: 2026-2027, senior design
+result: "In progress: system is mapped out, board in development"
+made_with: STM32L4R9, ADXL1002, Bluetooth LE, KiCad, C++
 ---
-A small box that bolts onto a motor, learns what healthy vibration feels like, and speaks up when that changes.
+Developing a sensor system that bolts onto a motor. It reads and logs vibration signals, captures RMS and an FFT, and uses an autoencoder to differentiate between healthy and anomalous behavior.
 
-- An accelerometer on the motor housing listens along one axis.
-- Every second, an autoencoder on the board itself scores how unusual the last second was.
-- Scores and alarms go to a host station over Bluetooth. If the link drops, a microSD card keeps up to eight hours.
+- Sensor with an ADXL1002 accelerometer mounted to the motor
+- Onboard autoencoder processes indicators and raw signal for anomaly prediction
+- Host station receives signal and motor state over Bluetooth LE, and outputs a dashboard for operator access
