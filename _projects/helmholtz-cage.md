@@ -12,7 +12,7 @@ when: 2024-2025
 result: Control system outputs desired magnetic fields to ±0.1 µT accuracy using a Low Earth Orbit simulator
 made_with: RPi 5, Arduino Uno R4, Arduino Nano, UART, Bluetooth, I2C, Python, C++, MATLAB
 ---
-IrishSat project to cancel Earth's magnetic field and simulate orbital magnetic fields. Iterated from breadboard to PCB and developed communication between an Arduino Nano, Uno R4, and Raspberry Pi 5.
+This is an IrishSat project to cancel Earth's magnetic field and simulate orbital magnetic fields. We iterated from breadboard to PCB, and I developed the communication between an Arduino Nano, Uno R4, and Raspberry Pi 5.
 
 - Arduino Nano reads a calibrated magnetometer and sends data over Bluetooth to the Pi 5
 - Pi 5 runs the PID feedback loop and sends target commands to the Uno R4

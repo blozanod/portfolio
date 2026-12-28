@@ -11,7 +11,7 @@ when: Fall 2025, Applied Embedded Systems
 result: Custom board running FreeRTOS firmware
 made_with: KiCad, FreeRTOS, Raspberry Pi Pico 2, LoRa, C++
 ---
-Complete software and hardware project. Uses FreeRTOS to receive and transmit signals while keeping power consumption low. Hardware components selected on DigiKey, with schematic and routing in KiCad.
+This was a complete software and hardware project. It uses FreeRTOS to receive and transmit signals while keeping power consumption low. I selected the hardware components on DigiKey, and did the schematic and routing in KiCad.
 
 - Iterated from superloop to interrupts to FreeRTOS for firmware
 - Dual-source power path management (USB-C/LiPo) with LDO regulation and a buck converter for the battery

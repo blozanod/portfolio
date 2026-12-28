@@ -11,7 +11,7 @@ when: 2026-2027, senior design
 result: "In progress: system is mapped out, board in development"
 made_with: STM32L4R9, ADXL1002, Bluetooth LE, KiCad, C++
 ---
-Developing a sensor system that bolts onto a motor. It reads and logs vibration signals, captures RMS and an FFT, and uses an autoencoder to differentiate between healthy and anomalous behavior.
+I'm developing a sensor system that bolts onto a motor. It reads and logs vibration signals, captures RMS and an FFT, and uses an autoencoder to differentiate between healthy and anomalous behavior.
 
 - Sensor with an ADXL1002 accelerometer mounted to the motor
 - Onboard autoencoder processes indicators and raw signal for anomaly prediction

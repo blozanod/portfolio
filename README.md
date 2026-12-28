@@ -8,12 +8,13 @@ from them, so most updates are a small edit on github.com.
 | To change | Edit |
 | --- | --- |
 | The introduction | `index.md` |
-| The "What I use" list | `_data/tools.yml` |
+| The "Tools" list | `_data/tools.yml` |
 | A project | its file in `_projects/` |
 | The words above a group of projects | its file in `_sections/` |
 | The "Year by year" list | `_data/years.yml` |
 | The résumé or the CV | replace `resume.pdf` or `cv.pdf`, keeping the name |
 | Pictures | `assets/img/` |
+| The preview picture for shared links | `assets/img/share.png`, 1200 by 630 pixels |
 
 ## Add a project
 
@@ -54,8 +55,8 @@ A project with no `section` gets a popup but no picture on the page. Link to it
 from `_data/years.yml`, the way `job-board.md` is.
 
 To swap the Rubik's cube drawing for the real chip picture, open
-`_projects/rubiks-chip.md`, replace the `animation` line with `picture` and
-`picture_text`, and delete the last bullet.
+`_projects/rubiks-chip.md` and replace the `animation` line with `picture` and
+`picture_text`.
 
 ## Seasons
 

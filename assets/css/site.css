@@ -77,6 +77,7 @@ html:not(.js) .popup:target { display: block; position: fixed; inset: 0; z-index
 .popup-art-rubik { max-width: 22rem; margin: 0 auto; }
 .popup-text { box-sizing: border-box; max-width: 46.5rem; padding: 1.625rem 2rem 2rem; display: flex; flex-direction: column; gap: 1rem; }
 .popup-text h2 { font-size: 1.75rem; line-height: 1.2; }
+.popup-bar + .popup-text h2 { padding-right: 2.5rem; }
 .popup-when { margin-top: -0.75rem; }
 .popup-when, .popup-made, .popup-credit { color: var(--grey); }
 .popup-credit { font-size: 0.9375rem; }

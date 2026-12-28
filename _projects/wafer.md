@@ -11,7 +11,7 @@ when: Spring 2026, IC Fabrication Lab
 result: Working PMOS, NMOS, and inverter circuits, electrically tested
 made_with: photolithography, oxidation, sputtering, diffusion, and ion implantation (offsite)
 ---
-Fabricated a wafer of 500 sound chips (5,000 transistors each) using a 2-µm gate-length CMOS process as part of the IC Fabrication Lab course in a team of 4.
+In a team of 4, I fabricated a wafer of 500 sound chips (5,000 transistors each) that play the Notre Dame fight song. We used a 2-µm gate-length CMOS process as part of the IC Fabrication Lab course.
 
 - Over 100 hours inside the cleanroom
 - Wafer also included MOSFETs, inverters, ring oscillators, and TLM test structures (sheet and contact resistance)

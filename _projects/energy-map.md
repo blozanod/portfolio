@@ -8,7 +8,7 @@ result: Interactive 3D map of US counties
 made_with: C++
 code: https://github.com/blozanod/Portfolio-Archived
 ---
-Imports DOE energy consumption data across the US. Worked in a team of 4.
+This program imports DOE energy consumption data across the US. I worked on it in a team of 4.
 
 - Loads county-level data and computes total and per-capita consumption
 - Draws an interactive 3D scatter plot in the shape of the US
